@@ -150,8 +150,25 @@
     \end{column}
     \begin{column}{0.41\textwidth}
       \centering
-      \begin{tikzpicture}[scale=0.8]
-        % (inchangé : terrain, soleil, nuage, flèches, labels)
+\begin{tikzpicture}[scale=0.8]
+        % terrain
+        \fill[gray!55] (0,-0.3) -- (0,0.6) -- (1,0.9) -- (2,2.0) -- (3,0.6) -- (4,0.4) -- (5,1.5) -- (6,0.7) -- (6,-0.3) -- cycle;
+        % sun
+        \fill[yellow!80!orange] (5.2,4.6) circle (0.35);
+        \draw[orange!90!black, very thick, -{Stealth}] (4.9,4.2) -- (3.9,2.8);
+        \draw[orange!90!black, very thick, -{Stealth}] (4.2,4.3) -- (3.0,3.0);
+        % cloud
+        \fill[gray!25] (0.8,3.4) ellipse (0.9 and 0.4);
+        \fill[gray!25] (1.5,3.6) ellipse (0.7 and 0.35);
+        % infrared from the ground
+        \draw[red!70!black, very thick, -{Stealth}] (3.2,0.7) -- (3.2,2.4);
+        \draw[red!70!black, very thick, -{Stealth}] (4.0,0.5) -- (4.4,2.0);
+        % labels
+        \node[orange!90!black, font=\scriptsize] at (2.4,4.4) {short-wave};
+        \node[red!70!black, font=\scriptsize] at (5.0,2.7) {long-wave};
+        \node[font=\scriptsize] at (0.8,2.8) {cloud};
+        \node[font=\scriptsize] at (3.0,-0.05) {terrain};
+        \node[font=\scriptsize] at (3.6,3.7) {$T(\bol{x})$ ?};
       \end{tikzpicture}
 
       \begin{block}{Planck's law (black body)}
