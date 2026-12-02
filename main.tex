@@ -67,74 +67,97 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Introduction to radiative transfer}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\begin{frame}{\textcolor{activecolor}{Introduction}}
+%\begin{frame}{\textcolor{activecolor}{Radiative transfer}}
 %  \begin{columns}[T]
-%    \begin{column}{0.58\textwidth}
-%      \begin{itemize}[label=$\square$]\setlength\itemsep{0.6em}
-%        \item The Sun heats the Earth (short wavelengths); the Earth re-emits in the \textbf{infrared}, which the air partly absorbs and re-emits: this is the \textbf{greenhouse effect}.
-%        \item \textbf{Goal}: compute the atmospheric temperature $\textcolor{pythonblue}{\temperature (\bol{x})}$ in \textbf{3D}%, accounting for terrain (Chamonix valley), clouds and CO$_2$.
-%        \item \textbf{Difficulty}: the radiative intensity $\textcolor{darkgreen}{\intensity (\bol{x},\bol{\omega})}$ depends on position (3), direction (2) and frequency (1). The problem has \textbf{7 dimensions}.
-%        \item \textbf{Motivation}: assess the impact of aviation, where CO$_2$ accounts for only about 1/3 of the warming (the rest comes from NO$_x$ and contrails).
+%    \begin{column}{0.55\textwidth}
+%      \vspace{1.5cm}
+%      \textbf{Goal:} compute the temperature $T(\bol{x})$ in the atmosphere, driven by radiation.
+%      \vspace{0.3em}
+%      \begin{itemize}
+%        \item \textbf{Sun}: short waves, atmosphere mostly transparent
+%        \item \textbf{Earth}: long waves (infrared), absorbed and re-emitted by air, clouds, CO$_2$, contrails
+%        \item \textbf{Terrain} matters: mountains and valleys $\Rightarrow$ full 3D geometry
 %      \end{itemize}
+%      \vspace{0.3em}
+%      \[
+%        \bol{\omega}\cdot\nabla I_\nu+\kappa_\nu I_\nu=\kappa_\nu B_\nu(T)
+%        \;\;\longleftrightarrow\;\; T
+%      \]
+%      \vspace{-0.6em}
+%      \begin{center}
+%        \textcolor{red!70!black}{\textbf{Costly:}} $I_\nu(\bol{x},\bol{\omega})$ depends on 7 variables
+%      \end{center}
 %    \end{column}
-%    \begin{column}{0.38\textwidth}
+%    \begin{column}{0.41\textwidth}
 %      \centering
+%      \begin{tikzpicture}[scale=0.8]
+%        % terrain
+%        \fill[gray!55] (0,-0.3) -- (0,0.6) -- (1,0.9) -- (2,2.0) -- (3,0.6) -- (4,0.4) -- (5,1.5) -- (6,0.7) -- (6,-0.3) -- cycle;
+%        % sun
+%        \fill[yellow!80!orange] (5.2,4.6) circle (0.35);
+%        \draw[orange!90!black, very thick, -{Stealth}] (4.9,4.2) -- (3.9,2.8);
+%        \draw[orange!90!black, very thick, -{Stealth}] (4.2,4.3) -- (3.0,3.0);
+%        % cloud
+%        \fill[gray!25] (0.8,3.4) ellipse (0.9 and 0.4);
+%        \fill[gray!25] (1.5,3.6) ellipse (0.7 and 0.35);
+%        % infrared from the ground
+%        \draw[red!70!black, very thick, -{Stealth}] (3.2,0.7) -- (3.2,2.4);
+%        \draw[red!70!black, very thick, -{Stealth}] (4.0,0.5) -- (4.4,2.0);
+%        % labels
+%        \node[orange!90!black, font=\scriptsize] at (2.4,4.4) {short-wave};
+%        \node[red!70!black, font=\scriptsize] at (5.0,2.7) {long-wave};
+%        \node[font=\scriptsize] at (0.8,2.8) {cloud};
+%        \node[font=\scriptsize] at (3.0,-0.05) {terrain};
+%        \node[font=\scriptsize] at (3.6,3.7) {$T(\bol{x})$ ?};
+%      \end{tikzpicture}
+%
 %      \begin{block}{Planck's law (black body)}
 %        \[ B_\nu(\temperature)=\frac{\nu^3}{e^{\nu/\temperature}-1} \]
 %        {\small Sun: $T_S\approx 5800\,$K\\ Earth: $T_E\approx 288\,$K}
 %      \end{block}
+%
 %    \end{column}
 %  \end{columns}
 %\end{frame}
+
 \begin{frame}{\textcolor{activecolor}{Radiative transfer}}
   \begin{columns}[T]
     \begin{column}{0.55\textwidth}
-      \vspace{1.5cm}
+      \vspace{0.8cm}
       \textbf{Goal:} compute the temperature $T(\bol{x})$ in the atmosphere, driven by radiation.
       \vspace{0.3em}
       \begin{itemize}
         \item \textbf{Sun}: short waves, atmosphere mostly transparent
-        \item \textbf{Earth}: long waves (infrared), absorbed and re-emitted by air, clouds, CO$_2$, contrails
-        \item \textbf{Terrain} matters: mountains and valleys $\Rightarrow$ full 3D geometry
+        \item \textbf{Earth}: long waves (infrared), absorbed and re-emitted by air, clouds, CO$_2$
+        \item \textbf{Terrain}: mountains and valleys $\Rightarrow$ full 3D geometry
       \end{itemize}
       \vspace{0.3em}
       \[
         \bol{\omega}\cdot\nabla I_\nu+\kappa_\nu I_\nu=\kappa_\nu B_\nu(T)
         \;\;\longleftrightarrow\;\; T
       \]
-      \vspace{-0.6em}
+      {\small $I_\nu$: intensity, $\kappa_\nu$: absorption coefficient,
+      $\bol{\omega}\in S^2$: direction, $\nu$: frequency}
+      \vspace{0.3em}
+      \begin{itemize}
+        \item {\small Assumptions: stationary, local thermodynamic equilibrium, no scattering}
+      \end{itemize}
+      \vspace{-0.2em}
       \begin{center}
-        \textcolor{red!70!black}{\textbf{Costly:}} $I_\nu(\bol{x},\bol{\omega})$ depends on 7 variables
+        \textcolor{red!70!black}{\textbf{Costly:}} $I_\nu(\bol{x},\bol{\omega})$ depends on
+        $6$ variables ($3+2+1$)
       \end{center}
     \end{column}
     \begin{column}{0.41\textwidth}
       \centering
       \begin{tikzpicture}[scale=0.8]
-        % terrain
-        \fill[gray!55] (0,-0.3) -- (0,0.6) -- (1,0.9) -- (2,2.0) -- (3,0.6) -- (4,0.4) -- (5,1.5) -- (6,0.7) -- (6,-0.3) -- cycle;
-        % sun
-        \fill[yellow!80!orange] (5.2,4.6) circle (0.35);
-        \draw[orange!90!black, very thick, -{Stealth}] (4.9,4.2) -- (3.9,2.8);
-        \draw[orange!90!black, very thick, -{Stealth}] (4.2,4.3) -- (3.0,3.0);
-        % cloud
-        \fill[gray!25] (0.8,3.4) ellipse (0.9 and 0.4);
-        \fill[gray!25] (1.5,3.6) ellipse (0.7 and 0.35);
-        % infrared from the ground
-        \draw[red!70!black, very thick, -{Stealth}] (3.2,0.7) -- (3.2,2.4);
-        \draw[red!70!black, very thick, -{Stealth}] (4.0,0.5) -- (4.4,2.0);
-        % labels
-        \node[orange!90!black, font=\scriptsize] at (2.4,4.4) {short-wave};
-        \node[red!70!black, font=\scriptsize] at (5.0,2.7) {long-wave};
-        \node[font=\scriptsize] at (0.8,2.8) {cloud};
-        \node[font=\scriptsize] at (3.0,-0.05) {terrain};
-        \node[font=\scriptsize] at (3.6,3.7) {$T(\bol{x})$ ?};
+        % (inchangé : terrain, soleil, nuage, flèches, labels)
       \end{tikzpicture}
 
       \begin{block}{Planck's law (black body)}
-        \[ B_\nu(\temperature)=\frac{\nu^3}{e^{\nu/\temperature}-1} \]
-        {\small Sun: $T_S\approx 5800\,$K\\ Earth: $T_E\approx 288\,$K}
+        \[ B_\nu(T)=\frac{\nu^3}{e^{\nu/T}-1} \]
+        {\small Units $h=k_B=c=1$\\ Sun: $T_S\approx 5800\,$K, Earth: $T_E\approx 288\,$K}
       \end{block}
-
     \end{column}
   \end{columns}
 \end{frame}
@@ -159,7 +182,10 @@
   \medskip
   \begin{itemize}[label=$\square$]\setlength\itemsep{0.8em}
     \item $\kappa_\nu(\bol{x})$: \textbf{absorption} coefficient (air, CO$_2$, clouds); $\rho$: air density; $\mathbf{u}$: wind (Navier--Stokes).
-    \item The coupling: the air \textbf{emits} $\kappa_\nu B_\nu(\temperature)$ and \textbf{absorbs} $\kappa_\nu \jintensity$; the difference heats or cools it.
+    %\item The coupling: the air \textbf{emits} $\kappa_\nu B_\nu(\temperature)$ and \textbf{absorbs} $\kappa_\nu \jintensity$; the difference heats or cools it.
+    \item The coupling: the air \textbf{emits} $\kappa_\nu B_\nu(T)$ and
+      \textbf{absorbs} $\kappa_\nu J_\nu$; the \textbf{wind} $\mathbf{u}$ then
+      transports the resulting heat (advection). \textbf{Unknowns:} $I_\nu$ and $T$.
     %\item The general case adds a scattering albedo $a_\nu$ (clouds) and reflective boundary conditions.
   \end{itemize}
 \end{frame}
@@ -176,7 +202,7 @@
     \jintensity[\temperature](\bol{x}) &= \underbrace{\frac{1}{4\pi}\int_\Omega \kappa_\nu B_\nu\big(\temperature(\bol{x}')\big)\frac{e^{-\int_{[\bol{x},\bol{x}']}\kappa_\nu}}{|\bol{x}'-\bol{x}|^2}\dd\bol{x}'}_{\text{Volume integral}}\\
     &\quad+ \underbrace{\frac{1}{4\pi}\int_\Gamma \intensity\Big(\bol{x},\tfrac{\bol{x}'-\bol{x}}{|\bol{x}'-\bol{x}|}\Big)\frac{[(\bol{x}'-\bol{x})\cdot\bol{n}(\bol{x}')]^-}{|\bol{x}'-\bol{x}|^3}e^{-\int_{[\bol{x},\bol{x}']}\kappa_\nu}\dd\Gamma(\bol{x}')}_{\text{Surface integral}}
   \end{align*}
-  \alert{ $\Longrightarrow$ We go from 7 to 4 dimensions: $(\bol{x},\nu)$.}
+  \alert{ $\Longrightarrow$ We go from 6 to 4 dimensions: $(\bol{x},\nu)$.}
 \end{frame}
 \section{Numerical scheme}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -187,8 +213,9 @@
       = c_2\!\int_0^\infty\!\kappa_\nu J[\temperature^{n}]_\nu\dd\nu
     \]
   \end{block}
-  %\begin{columns}[T]
-  %  \begin{column}{0.5\textwidth}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \vspace{0.5 cm}
       \textbf{At each iteration $n$}:
       \begin{itemize}[label=$\square$]\setlength\itemsep{0.6em}
         \item compute $J[\temperature^n]_\nu$: volume integral $+$ surface integral;
@@ -199,8 +226,19 @@
       \textbf{Discretization}: Finite elements on a tetrahedral mesh ($N$ vertices).
       \[ \mathbf{j}_\nu = \mathbf{G}_\kappa\,\mathbf{b}_\nu,\quad \mathbf{G}_\kappa\in\mathbb{R}^{N\times N} \]
       \alert{$\mathbf{G}_\kappa$ is dense: $O(N^2)$ memory.}
-  %  \end{column}
-  %\end{columns}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+\begin{center}
+\begin{figure}[H]
+\begin{center}
+\hspace*{-0.485cm}\includegraphics[width=7.5cm]{figures/cutCham2.png}
+\caption*{Ground and vertical temperatures (in $^o$C) due to Earth's infrared radiation (i.e. at night) computed in the valley of Chamonix}% with reflective conditions on the sides. Domain size is $35$ $\times$ $35$ $\times$ $10$ km. Snow above 2500m implies 70\% less radiation. A cloud increases the scattering and $\kappa_\nu$ above 5000m. Notice the parabolic effect in the valley. $\sim$400K vertices}
+
+\end{center}
+\end{figure}
+\end{center}
+    \end{column}
+  \end{columns}
   %\medskip
   %\textbf{Frequency integral}: the kernels depend on $\nu$ only through $\kappa_\nu$, so frequencies are grouped by value of $\kappa$ (8 values instead of 683 measurements).
 \end{frame}
@@ -214,7 +252,7 @@
         \item Their block is \textbf{low-rank}: $\mathbf{B}\approx\sum_{j=1}^{r}\sigma_j\mathbf{u}_j\mathbf{v}_j^{T}$, $r\ll N$.
         \item The SVD costs $O(N^3)$: we use \textbf{ACA} (Adaptive Cross Approximation), which needs only $\sim 2rN$ coefficients.
         \item A geometric \textbf{cluster tree} partitions the matrix; a block is compressed if $\max(\operatorname{diam}X,\operatorname{diam}Y)\le\eta\operatorname{dist}(X,Y)$.
-        \item \textbf{Gain}: memory and matrix-vector product go from $O(N^2)$ to almost linear.
+        \item \textbf{Gain}: memory and matrix-vector product go from $O(N^2)$ to $\approx N\log (N)$.
         \item Implementation: \texttt{FreeFEM} + \texttt{Htool} library \small(by P. Marchand \& P-H. Tournier)  .
       \end{itemize}
     \end{column}
@@ -335,9 +373,10 @@
       \]
       \vspace{-0.4em}
       \begin{itemize}
-        \item $\sim 10^6$ vertices, $2\times$ (\#values of $\kappa$) $\mathcal H$-matrices
+        %\item $\sim 10^6$ vertices, $2\times$ (\#values of $\kappa$) $\mathcal H$-matrices
+        \item Every entry requires an integral calculation over the whole mesh
         \item every entry needs a \textbf{line integral} of $\kappa$
-        \item volume assembly: $\sim$ 130 s on 384 cores
+        %\item volume assembly: $\sim$ 130 s on 384 cores
       \end{itemize}
       \medskip
       \visible<2->{\textbf{Idea.} In a valley, most pairs $(\bol{x},\bol{x}')$ 
@@ -698,7 +737,7 @@
 extern "C" __global__ void __raygen__rg() {
   const unsigned long long k = optixGetLaunchIndex().x;
   if (k >= params.numPairs) return;
-  unsigned a, b;  unrank(k, params.N, a, b);       // (*@\textcolor{red}{ k -> (i,j) global idx}@*) }
+  unsigned a, b;  unrank(k, params.N, a, b);       // (*@\textcolor{red}{ k -> (i,j) global idx}@*) 
 
   float3 P = params.pts[a], Q = params.pts[b];
   float3 d = Q - P;  float L = sqrtf(dot3(d,d));   // segment length
@@ -728,6 +767,7 @@ extern "C" __global__ void __raygen__rg() {
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\textcolor{activecolor}{The raygen program II -- Writing the bitset}}
+  \vspace{1cm}
   \begin{columns}[T]
     \begin{column}{0.52\textwidth}
       \small
@@ -740,8 +780,8 @@ if (!occluded)
       \begin{itemize}
         \item Ray $k$ $\to$ bit $k$: word \texttt{k>>5}, position \texttt{k\&31}.
         \item $N=5$: all 10 rays share \texttt{bits[0]}.
-        \item Plain \verb+|=+ is read $\to$ modify $\to$ write\\
-              $\Rightarrow$ \alert{data race, lost bits}.
+        %\item Plain \verb+|=+ is read $\to$ modify $\to$ write\\
+        %      $\Rightarrow$ \alert{data race, lost bits}.
         \item \texttt{atomicOr}: read-modify-write as one \alert{indivisible} operation.
         \item Each thread sets \alert{only its own bit}, and OR is commutative\\
               $\Rightarrow$ deterministic result.
@@ -775,6 +815,20 @@ if (!occluded)
       \centering bits 2 and 6 stay at \alert{0}.
     \end{column}
   \end{columns}
+  \vspace{-1cm}
+  \begin{center}
+        \begin{tikzpicture}[scale=0.6]
+        \fill[rtred!70] (0,0) ellipse (0.4 and 0.3);
+        \node[rtred,font=\normalsize] at (0,-0.55) {obstacle};
+        \coordinate (p0) at (-2,0); \coordinate (p1) at (-1,1.2); \coordinate (p2) at (0,1.8);
+        \coordinate (p3) at (2,0);  \coordinate (p4) at (1,-1.2);
+        \draw[rtred,dashed,thick] (p0)--(p3);
+        \draw[rtred,dashed,thick] (p1)--(p4);
+        \foreach \n/\a in {0/left,1/above left,2/above,3/right,4/below right}{
+          \fill (p\n) circle (2pt) node[\a,font=\normalsize] {$P_\n$};}
+      \end{tikzpicture}
+  \end{center}
+
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \usetikzlibrary{fit,backgrounds}
@@ -783,12 +837,12 @@ if (!occluded)
 \begin{center}
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[node distance=0.6cm,font=\normalsize]
-  \node[box=rtblue,text width=2.3cm] (a) {\texttt{FreeFEM++} \texttt{Th} (\texttt{pmesh3}), \texttt{rbcLabels}};
+  \node[box=rtblue,text width=2.3cm] (a) {\texttt{FreeFEM++} \texttt{Th} (\texttt{pmesh3}), \texttt{ThS}};
   \node[box=rtblue,text width=2.3cm,right=of a] (b) {Host arrays: origins $O_i$, normals, \texttt{obst}};
   \node[box=rtgreen,text width=2.3cm,right=of b] (c) {Device: vertices $\to$ GAS};
   \node[box=rtorange,text width=2.3cm,right=of c] (d) {\texttt{optixLaunch} by chunks};
   \node[box=rtorange,text width=2.3cm,right=of d] (r) {\texttt{raygen}: \texttt{optixTrace} per ray $\to$ bitset};
-  \node[box=rtblue,text width=2.3cm,right=of r] (e) {Host: unpack $\to$ \texttt{V} (\texttt{FreeFEM++} array)};
+  \node[box=rtblue,text width=2.3cm,right=of r] (e) {Host:\texttt{FreeFEM++} output};
 
   \draw[arr] (a)--(b);
   \draw[arr] (b) -- node[above,font=\normalsize]{H2D} (c);
@@ -809,7 +863,7 @@ if (!occluded)
   \item \textbf{GPU data structures}: BVH (GAS) built from mesh vertices; ray origins and directions from mesh data (vertices, labels)
   \item \textbf{Parallel ray casting}: \texttt{raygen} calls \texttt{optixTrace}, one GPU thread per ray
   \item \textbf{Chunked launches}: bounded memory, any number of rays
-  \item \textbf{Compact output}: one bit per ray, unpacked on the host into $V$
+  %\item \textbf{Compact output}: one bit per ray, unpacked on the host into $V$
 \end{itemize}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -853,7 +907,8 @@ if (!occluded)
     \node[box=rtgreen,text width=2.6cm] (run) at ([xshift=4cm,yshift=-0.85cm]ptx) {run: \texttt{FreeFem++ script.edp}};
     \draw[arr] (cu)--node[above, yshift = 0.4cm]{\texttt{nvcc -ptx}}(ptx);
     \draw[arr] (cpp)--node[above,yshift =-1cm]{\texttt{FF} + OptiX headers}(so);
-    \draw[arr] (ptx)--(run); \draw[arr] (so)--(run);
+    %\draw[arr] (ptx)--(run); 
+    \draw[arr] (so)--(run); \draw[arr] (ptx)--(so);
   \end{tikzpicture}
   \end{center}
   \begin{itemize}\setlength\itemsep{0.4em}
@@ -868,8 +923,7 @@ if (!occluded)
     \begin{lstlisting}[language=C++,basicstyle=\fontsize{7}{6}\selectfont\ttfamily]
     nvcc -ptx  -I"PATH/OPTIX/include" xxxxxx.cu -o xxxxxx.ptx
     \end{lstlisting}
-
-  \item Once the \texttt{.ptx} file is generated, the \texttt{.cpp} one is compiled using the following command:
+    \item Once the \texttt{.ptx} file is generated, the \texttt{.cpp} one is compiled using the following command:
     \begin{lstlisting}[language=C++,basicstyle=\fontsize{7}{6}\selectfont\ttfamily]
   
   ff-c++ -I"\$PATH/OPTIX/include" -I/PATH/cuda/include     -L/PATH/cuda/lib64 -lcudart -lcuda -ldl xxx.cpp
@@ -879,15 +933,15 @@ if (!occluded)
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Application to Chamonix valley}
-\begin{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\textcolor{activecolor}{Numerical results}}
 \begin{center}
 \begin{figure}[H]
 \begin{center}
-\hspace*{-0.485cm}\includegraphics[width=12.4cm]{figures/cutCham2.png}
-\caption*{Ground and vertical temperatures (in $^o$C) due to Earth's infrared radiation (i.e. at night) computed in the valley of Chamonix, with reflective conditions on the sides. Domain size is $35$ $\times$ $35$ $\times$ $10$ km. Snow above 2500m implies 70\% less radiation. A cloud increases the scattering and $\kappa_\nu$ above 5000m. Notice the parabolic effect in the valley. $\sim$400K vertices}
+\hspace*{-0.485cm}\includegraphics[width=12.4cm]{figures/maillage_HD.png}
+\caption*{3D visualization of the computational mesh and the associated temperature}
 \end{center}
 \end{figure}
 \end{center}
-
 \end{frame}
 \end{document}

@@ -345,11 +345,11 @@ public:
             int imax  = max( i,j);
             int base = imin * (2 * Th.nv - imin - 1) / 2;       // debut de ligne i
             int k = base + (imax -imin - 1);
-            //if(!(bits[k >> 5] >> (k & 31)) & 1u) {
-            //    //cptij++;
-            //    //if (!(cptij %100)) cout<<"cptij= "<<cptij<<"%" <<cptij/double(Th.nv*Th.nv)*100<< endl;  
-            //    return 0;
-            //}
+            if(!(bits[k >> 5] >> (k & 31)) & 1u) {
+                //cptij++;
+                //if (!(cptij %100)) cout<<"cptij= "<<cptij<<"%" <<cptij/double(Th.nv*Th.nv)*100<< endl;  
+                return 0;
+            }
             //exit(1);
         }      
         if (nKVij == nullptr) exact = 2; // i and j not in same element -> use lower order quadrature

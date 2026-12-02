@@ -9,7 +9,8 @@
     \node[box=rtgreen,text width=2.6cm] (run) at ([xshift=4cm,yshift=-0.85cm]ptx) {run: \texttt{FreeFem++ script.edp}};
     \draw[arr] (cu)--node[above, yshift = 0.4cm]{\texttt{nvcc -ptx}}(ptx);
     \draw[arr] (cpp)--node[above,yshift =-1cm]{\texttt{FF} + OptiX headers}(so);
-    \draw[arr] (ptx)--(run); \draw[arr] (so)--(run);
+    %\draw[arr] (ptx)--(run);
+    \draw[arr] (so)--(run); \draw[arr] (ptx)--(so);
   \end{tikzpicture}
   \end{center}
   \begin{itemize}\setlength\itemsep{0.4em}
@@ -24,8 +25,7 @@
     \begin{lstlisting}[language=C++,basicstyle=\fontsize{7}{6}\selectfont\ttfamily]
     nvcc -ptx  -I"PATH/OPTIX/include" xxxxxx.cu -o xxxxxx.ptx
     \end{lstlisting}
-
-  \item Once the \texttt{.ptx} file is generated, the \texttt{.cpp} one is compiled using the following command:
+    \item Once the \texttt{.ptx} file is generated, the \texttt{.cpp} one is compiled using the following command:
     \begin{lstlisting}[language=C++,basicstyle=\fontsize{7}{6}\selectfont\ttfamily]
 
   ff-c++ -I"\$PATH/OPTIX/include" -I/PATH/cuda/include     -L/PATH/cuda/lib64 -lcudart -lcuda -ldl xxx.cpp
