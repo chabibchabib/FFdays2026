@@ -173,7 +173,7 @@
 
       \begin{block}{Planck's law (black body)}
         \[ B_\nu(T)=\frac{\nu^3}{e^{\nu/T}-1} \]
-        {\small Units $h=k_B=c=1$\\ Sun: $T_S\approx 5800\,$K, Earth: $T_E\approx 288\,$K}
+        {\small $T=\displaystyle \frac{T_{Kelvin}}{T_0}$, with $T_0=4798$\\ Units $h=k_B=c=1$\\ Sun: $T_S\approx 5800\,$K, Earth: $T_E\approx 288\,$K}
       \end{block}
     \end{column}
   \end{columns}
@@ -224,7 +224,7 @@
 \section{Numerical scheme}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}{\textcolor{activecolor}{Numerical scheme \small {( PH. Tournier $\&$ O. Pironneau) } }}
-  \begin{block}{Fixed-point iteration (convergence and monotonicity proven in \texttt{F. Golse \& O. Pironneau [JCP-2022]})}
+  \begin{block}{Fixed-point iteration (convergence and monotonicity proven by \small{F. Golse \& O. Pironneau [JCP-2022]})}
     \[
       \mathbf{u}\cdot\nabla \temperature^{n+1}-\kappa_T\Delta \temperature^{n+1}+c_2\!\int_0^\infty\!\kappa_\nu B_\nu(\temperature^{n+1})\dd\nu
       = c_2\!\int_0^\infty\!\kappa_\nu J[\temperature^{n}]_\nu\dd\nu
@@ -232,7 +232,7 @@
   \end{block}
   \begin{columns}[T]
     \begin{column}{0.5\textwidth}
-      \vspace{0.5 cm}
+      \vspace{0.2 cm}
       \textbf{At each iteration $n$}:
       \begin{itemize}[label=$\square$]\setlength\itemsep{0.6em}
         \item compute $J[\temperature^n]_\nu$: volume integral $+$ surface integral;
@@ -242,6 +242,12 @@
     %\begin{column}{0.5\textwidth}
       \textbf{Discretization}: Finite elements on a tetrahedral mesh ($N$ vertices).
       \[ \mathbf{j}_\nu = \mathbf{G}_\kappa\,\mathbf{b}_\nu,\quad \mathbf{G}_\kappa\in\mathbb{R}^{N\times N} \]
+       \[
+        G^{ij}_\kappa=\frac{1}{4\pi}\int_\Omega
+        \kappa\,\frac{e^{-\int_{[\bol{x}^i,\bol{x}']}\kappa}}{|\bol{x}^i-\bol{x}'|^2}\,\hat w^j(\bol{x}')\dd\bol{x}'
+      \]
+      $\hat{w}^j$ is the hat function associated with vertex $x^j$
+      \\
       \alert{$\mathbf{G}_\kappa$ is dense: $O(N^2)$ memory.}
     \end{column}
     \begin{column}{0.48\textwidth}
@@ -249,7 +255,10 @@
 \begin{figure}[H]
 \begin{center}
 \hspace*{-0.485cm}\includegraphics[width=7.5cm]{figures/cutCham2.png}
-\caption*{Ground and vertical temperatures (in $^o$C) due to Earth's infrared radiation (i.e. at night) computed in the valley of Chamonix}% with reflective conditions on the sides. Domain size is $35$ $\times$ $35$ $\times$ $10$ km. Snow above 2500m implies 70\% less radiation. A cloud increases the scattering and $\kappa_\nu$ above 5000m. Notice the parabolic effect in the valley. $\sim$400K vertices}
+\caption*{Ground and vertical temperatures (in $^o$C) due to Earth's infrared radiation (i.e. at night) computed in the valley of Chamonix by solving :
+      $\!\int_0^\infty\!\kappa_\nu B_\nu(\temperature^{n+1})\dd\nu
+      = \!\int_0^\infty\!\kappa_\nu J[\temperature^{n}]_\nu\dd\nu$
+    }% with reflective conditions on the sides. Domain size is $35$ $\times$ $35$ $\times$ $10$ km. Snow above 2500m implies 70\% less radiation. A cloud increases the scattering and $\kappa_\nu$ above 5000m. Notice the parabolic effect in the valley. $\sim$400K vertices}
 
 \end{center}
 \end{figure}
@@ -270,7 +279,7 @@
         \item The SVD costs $O(N^3)$: we use \textbf{ACA} (Adaptive Cross Approximation), which needs only $\sim 2rN$ coefficients.
         \item A geometric \textbf{cluster tree} partitions the matrix; a block is compressed if $\max(\operatorname{diam}X,\operatorname{diam}Y)\le\eta\operatorname{dist}(X,Y)$.
         \item \textbf{Gain}: memory and matrix-vector product go from $O(N^2)$ to $\approx N\log (N)$.
-        \item Implementation: \texttt{FreeFEM} + \texttt{Htool} library \small(by P. Marchand \& P-H. Tournier)  .
+        \item Implementation: \texttt{FreeFEM} + \texttt{Htool} library by \small {P. Marchand \& P-H. Tournier}  .
       \end{itemize}
     \end{column}
     \begin{column}{0.36\textwidth}
@@ -412,6 +421,7 @@
         \draw[red!70!black, very thick, dashed] (3,0.5) -- (5.9,1.65);
         \node[red!70!black, font=\scriptsize] at (4.4,1.75) {hidden};
         \node[green!40!black, font=\scriptsize] at (1.7,1.75) {visible};
+        \node[font=\scriptsize, black] at (1.,0.1) {$\kappa \to +\infty$};
         \end{tikzpicture}
 
         \smallskip
@@ -784,7 +794,6 @@ extern "C" __global__ void __raygen__rg() {
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\textcolor{activecolor}{The raygen program II -- Writing the bitset}}
-  \vspace{1cm}
   \begin{columns}[T]
     \begin{column}{0.52\textwidth}
       \small
@@ -825,26 +834,26 @@ if (!occluded)
       \textcolor{green!50!black}{$\Rightarrow$ nothing is lost}
       \end{center}
       \vspace{2mm}
-      \textbf{Result on the example} (\texttt{bits[0]}, bits 9..0)
-      \begin{center}
-        \texttt{1110111011}
-      \end{center}
-      \centering bits 2 and 6 stay at \alert{0}.
+      %\textbf{Result on the example} (\texttt{bits[0]}, bits 9..0)
+      %\begin{center}
+      %  \texttt{1110111011}
+      %\end{center}
+      %\centering bits 2 and 6 stay at \alert{0}.
     \end{column}
   \end{columns}
   \vspace{-1cm}
-  \begin{center}
-        \begin{tikzpicture}[scale=0.6]
-        \fill[rtred!70] (0,0) ellipse (0.4 and 0.3);
-        \node[rtred,font=\normalsize] at (0,-0.55) {obstacle};
-        \coordinate (p0) at (-2,0); \coordinate (p1) at (-1,1.2); \coordinate (p2) at (0,1.8);
-        \coordinate (p3) at (2,0);  \coordinate (p4) at (1,-1.2);
-        \draw[rtred,dashed,thick] (p0)--(p3);
-        \draw[rtred,dashed,thick] (p1)--(p4);
-        \foreach \n/\a in {0/left,1/above left,2/above,3/right,4/below right}{
-          \fill (p\n) circle (2pt) node[\a,font=\normalsize] {$P_\n$};}
-      \end{tikzpicture}
-  \end{center}
+  %\begin{center}
+  %      \begin{tikzpicture}[scale=0.6]
+  %      \fill[rtred!70] (0,0) ellipse (0.4 and 0.3);
+  %      \node[rtred,font=\normalsize] at (0,-0.55) {obstacle};
+  %      \coordinate (p0) at (-2,0); \coordinate (p1) at (-1,1.2); \coordinate (p2) at (0,1.8);
+  %      \coordinate (p3) at (2,0);  \coordinate (p4) at (1,-1.2);
+  %      \draw[rtred,dashed,thick] (p0)--(p3);
+  %      \draw[rtred,dashed,thick] (p1)--(p4);
+  %      \foreach \n/\a in {0/left,1/above left,2/above,3/right,4/below right}{
+  %        \fill (p\n) circle (2pt) node[\a,font=\normalsize] {$P_\n$};}
+  %    \end{tikzpicture}
+  %\end{center}
 
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -915,19 +924,20 @@ if (!occluded)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\textcolor{activecolor}{Build chain}}
   \begin{center}
-  \begin{tikzpicture}[node distance=1.3cm,font=\normalsize]
+  \begin{tikzpicture}[scale=0.6,node distance=1.3cm,font=\normalsize]
     \node[box=rtorange,text width=2.6cm] (cu) {\texttt{.cu}\\(raygen, miss)};
     \node[box=rtorange,text width=2.6cm,right=of cu] (ptx) {\texttt{.ptx}};
     \node[box=rtblue,text width=2.6cm,below=0.9cm of cu] (cpp) {\texttt{.cpp}\\(host + \texttt{FreeFEM} glue)};
     \node[box=rtblue,text width=2.6cm,right=of cpp] (so) {plugin \texttt{.so}};
     %\node[box=rtgreen,text width=2.6cm,right=2cm of ptx] (run) {run: \texttt{FreeFem++ script.edp}};
-    \node[box=rtgreen,text width=2.6cm] (run) at ([xshift=4cm,yshift=-0.85cm]ptx) {run: \texttt{FreeFem++ script.edp}};
+    \node[box=rtgreen,text width=2.6cm,right=of so] (run)  {run: \texttt{FreeFem++ script.edp}};
     \draw[arr] (cu)--node[above, yshift = 0.4cm]{\texttt{nvcc -ptx}}(ptx);
     \draw[arr] (cpp)--node[above,yshift =-1cm]{\texttt{FF} + OptiX headers}(so);
     %\draw[arr] (ptx)--(run); 
     \draw[arr] (so)--(run); \draw[arr] (ptx)--(so);
   \end{tikzpicture}
   \end{center}
+  \vspace{-0.3cm}
   \begin{itemize}\setlength\itemsep{0.4em}
     \item Requirements: OptiX SDK headers, CUDA toolkit, \texttt{FreeFEM++} plugin toolchain.
   \begin{lstlisting}[language=C++,basicstyle=\fontsize{6}{5}\selectfont\ttfamily]
@@ -949,16 +959,90 @@ if (!occluded)
 
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Application to Chamonix valley}
+%\section{Application to Chamonix valley}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}{\textcolor{activecolor}{Numerical results}}
-\begin{center}
-\begin{figure}[H]
-\begin{center}
-\hspace*{-0.485cm}\includegraphics[width=12.4cm]{figures/maillage_HD.png}
-\caption*{3D visualization of the computational mesh and the associated temperature}
-\end{center}
-\end{figure}
-\end{center}
+  %\vspace{-0.5cm}
+
+  % ---------- Ligne 1 ----------
+  \begin{columns}[T]
+    \begin{column}{0.6\textwidth}
+      \vspace{-1.2cm}
+      \centering
+
+      \includegraphics[width=0.9\textwidth]{/home/ahmed-ch/Bureau/testcuda/testRaycores/3d/chamonix/chamonix-output/Temperature.png}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \vspace{0.8cm}
+      \textbf{Meshes}
+      \begin{itemize}
+        \item Volume: \num{49191} vertices
+        \item Surface: \num{4356} vertices
+      \end{itemize}
+      \textbf{H-matrices}
+      \begin{itemize}
+        \item Surface: compression $\times 13.3$, max rank 19
+        \item Volume: compression $\times 13.2$, max rank 290
+        \item Memory saving: \SI{92}{\percent}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  % ---------- Ligne 2 ----------
+  \begin{columns}[T]
+    \begin{column}{0.6\textwidth}
+      \vspace{0.3cm}
+      \textbf{Temperature}\\
+      \begin{itemize}
+        \item Snow-covered high terrain (Mont Blanc massif) is the coldest zone
+        \item Isolated cold patches in the east match high-elevation areas that keep their snow cover
+        \item Warm values are on snow-free terrain, mainly the valley floor and sun-exposed slopes
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \vspace{0.4cm}
+      \textbf{OptiX raytracer}
+      \begin{itemize}
+        \item 1.2 billion of pairs were tested
+        \item in \SI{0.5}{\second} out of \SI{475}{\second} ($\approx \SI{0.1}{\percent}$)
+        \item Visibility bitset of \SI{151}{\mega\byte}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  {\scriptsize Hardware: NVIDIA RTX PRO 2000 Blackwell - 8 Gb \;|\; CPU Intel(R) Core(TM) Ultra 9 285H - 64 GB \;|\; 1 MPI process}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion}
+\begin{frame}{\textcolor{activecolor}{Conclusion}}
+
+  %\begin{columns}[T]
+  %  \begin{column}{0.52\textwidth}
+    \vspace{2cm}
+      %\textbf{What we did}
+      \begin{itemize}[label=$\square$]\setlength\itemsep{0.6em}
+        \item Radiative transfer coupled to the energy balance of the air: \textbf{6D $\to$ 4D}, fixed-point iteration.
+        \item Dense kernel matrices compressed with \textbf{$\mathcal H$-matrices}.
+        \item Remaining bottleneck: assembly. \alert{Visibility} via \textbf{ray tracing}, on the \textbf{RT Cores} (OptiX).
+        \item One ray per pair, one bit per pair (\textbf{triangular bitset}), integrals computed only for visible pairs.
+        \item Integrated in \texttt{FreeFEM++} (plugin + \texttt{.ptx}).
+      \end{itemize}
+    %\end{column}
+    %\begin{column}{0.44\textwidth}
+    %  \textbf{Perspectives}
+    %  \begin{itemize}[label=$\square$]\setlength\itemsep{0.6em}
+    %    \item Reuse the \textbf{same bitset} for all values of $\kappa$ (visibility does not depend on $\kappa$).
+    %    \item Include \textbf{scattering} (clouds) and reflective boundaries.
+    %    \item Couple with \textbf{Navier--Stokes} (wind computed, not given).
+    %    \item \textbf{Multi-GPU} and larger meshes (full Alps).
+    %    \item Quantify gains: assembly time, accuracy.
+    %  \end{itemize}
+    %\end{column}
+  %\end{columns}
+  \vspace{0.8em}
+  \begin{center}
+    \alert{\textbf{Thank you. Questions?}}
+  \end{center}
 \end{frame}
 \end{document}

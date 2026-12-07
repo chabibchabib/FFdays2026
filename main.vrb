@@ -1,18 +1,19 @@
 \frametitle{\textcolor {activecolor}{Build chain}}
 \begin{center}
-  \begin{tikzpicture}[node distance=1.3cm,font=\normalsize]
+  \begin{tikzpicture}[scale=0.6,node distance=1.3cm,font=\normalsize]
     \node[box=rtorange,text width=2.6cm] (cu) {\texttt{.cu}\\(raygen, miss)};
     \node[box=rtorange,text width=2.6cm,right=of cu] (ptx) {\texttt{.ptx}};
     \node[box=rtblue,text width=2.6cm,below=0.9cm of cu] (cpp) {\texttt{.cpp}\\(host + \texttt{FreeFEM} glue)};
     \node[box=rtblue,text width=2.6cm,right=of cpp] (so) {plugin \texttt{.so}};
     %\node[box=rtgreen,text width=2.6cm,right=2cm of ptx] (run) {run: \texttt{FreeFem++ script.edp}};
-    \node[box=rtgreen,text width=2.6cm] (run) at ([xshift=4cm,yshift=-0.85cm]ptx) {run: \texttt{FreeFem++ script.edp}};
+    \node[box=rtgreen,text width=2.6cm,right=of so] (run)  {run: \texttt{FreeFem++ script.edp}};
     \draw[arr] (cu)--node[above, yshift = 0.4cm]{\texttt{nvcc -ptx}}(ptx);
     \draw[arr] (cpp)--node[above,yshift =-1cm]{\texttt{FF} + OptiX headers}(so);
     %\draw[arr] (ptx)--(run);
     \draw[arr] (so)--(run); \draw[arr] (ptx)--(so);
   \end{tikzpicture}
   \end{center}
+  \vspace{-0.3cm}
   \begin{itemize}\setlength\itemsep{0.4em}
     \item Requirements: OptiX SDK headers, CUDA toolkit, \texttt{FreeFEM++} plugin toolchain.
   \begin{lstlisting}[language=C++,basicstyle=\fontsize{6}{5}\selectfont\ttfamily]

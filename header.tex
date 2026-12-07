@@ -585,3 +585,6 @@
   box/.default=rtblue,
   arr/.style={-{Stealth[length=2.5mm]},thick}
 }
+% #1 = hauteur (optionnel), #2 = fichier image
+\newcommand{\titlelogo}[2][16mm]{%
+  \raisebox{-0.5\height}{\includegraphics[height=#1]{#2}}}
