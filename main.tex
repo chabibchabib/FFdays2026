@@ -645,15 +645,15 @@
     \begin{column}{0.52\textwidth}
       \begin{itemize}[label=$\square$]\setlength\itemsep{0.8em}
         \item The regular GPU cores are \emph{general-purpose}: they run any program, in parallel.
-        \item Modern NVIDIA GPUs (RTX) contain a \alert{dedicated circuit} for ray tracing, the \alert{RT Core}.
-        \item The RT Core: given a ray, find the first object hit, by descending the tree of nested boxes (the BVH).
-        \item It is the same operation repeated billions of times: ideal to wire directly into silicon.
+        \item Modern NVIDIA GPUs contain a \alert{dedicated circuit} for ray tracing, the \alert{RT Core}.
+        \item The RT Core: Given a ray, it finds the object it intersects by traversing the tree of nested bounding boxes (the BVH).
+        \item It is the same operation repeated billions of times: ideal to implement directly in hardware.
         \item The general-purpose cores: \alert{send} the ray and \alert{read} the answer, meanwhile they stay free for other computations.
       \visible<2->{
         \item \textbf{NVIDIA OptiX:} API providing access
       to hardware-accelerated ray tracing.
-    \item \textbf{Our approach:} use OptiX to exploit RT Cores
-    for GPU-accelerated visibility computations.
+    %\item \textbf{Our approach:} use OptiX to exploit RT Cores
+    %for GPU-accelerated visibility computations.
       }
       \end{itemize}
     \end{column}
@@ -662,7 +662,7 @@
       \vspace{1cm}
       \centering
       \begin{tikzpicture}[node distance=0.9cm]
-        \node[box=blue,minimum width=3.6cm] (sm) {General-purpose cores\\(our program)};
+        \node[box=blue,minimum width=3.6cm] (sm) {General-purpose cores\\(our program \texttt{.cu})};
         \node[box=orange,minimum width=3.6cm,below=1.3cm of sm] (rt) {RT Core\\finds the first object hit};
         \node[box=gray,minimum width=3.6cm,below=1.3cm of rt] (mem) {Scene tree (BVH) in memory};
         \draw[arr] ([xshift=-0.6cm]sm.south) -- node[left,font=\normalsize] {ray} ([xshift=-0.6cm]rt.north);
@@ -701,16 +701,23 @@
 \begin{frame}{Running example: $N=5$, one obstacle}
   \begin{columns}[T]
     \begin{column}{0.45\textwidth}
-      \begin{tikzpicture}[scale=0.95]
-        \fill[rtred!70] (0,0) ellipse (0.4 and 0.3);
-        \node[rtred,font=\normalsize] at (0,-0.55) {obstacle};
-        \coordinate (p0) at (-2,0); \coordinate (p1) at (-1,1.2); \coordinate (p2) at (0,1.8);
-        \coordinate (p3) at (2,0);  \coordinate (p4) at (1,-1.2);
-        \draw[rtred,dashed,thick] (p0)--(p3);
-        \draw[rtred,dashed,thick] (p1)--(p4);
-        \foreach \n/\a in {0/left,1/above left,2/above,3/right,4/below right}{
-          \fill (p\n) circle (2pt) node[\a,font=\normalsize] {$P_\n$};}
-      \end{tikzpicture}
+    \begin{tikzpicture}[scale=0.95]
+    \fill[rtred!70] (0,0.5) -- (-0.5,-0.3) -- (0.8,-0.3) -- cycle;
+    \node[rtred,font=\normalsize] at (0,-0.85) {obstacle};
+
+    \coordinate (p0) at (-2,0);
+    \coordinate (p1) at (-1,1.2);
+    \coordinate (p2) at (0,1.8);
+    \coordinate (p3) at (2,0);
+    \coordinate (p4) at (1,-1.2);
+
+    \draw[rtred,dashed,thick] (p0)--(p3);
+    \draw[rtred,dashed,thick] (p1)--(p4);
+
+    \foreach \n/\a in {0/left,1/above left,2/above,3/right,4/below right}{
+        \fill (p\n) circle (2pt) node[\a,font=\normalsize] {$P_\n$};
+    }
+  \end{tikzpicture}
     \end{column}
     \begin{column}{0.53\textwidth}
       \begin{itemize}
@@ -977,14 +984,14 @@ if (!occluded)
       \vspace{0.8cm}
       \textbf{Meshes}
       \begin{itemize}
-        \item Volume: \num{49191} vertices
-        \item Surface: \num{4356} vertices
+        \item Volume: \num{66 325} vertices
+        \item Surface: \num{4 356} vertices
       \end{itemize}
       \textbf{H-matrices}
       \begin{itemize}
-        \item Surface: compression $\times 13.3$, max rank 19
-        \item Volume: compression $\times 13.2$, max rank 290
-        \item Memory saving: \SI{92}{\percent}
+        %\item Surface: compression $\times 13.3$, max rank 19
+        \item Volume: compression $\times 18.86$, max rank 789
+        \item Memory saving: \SI{94,70}{\percent}
       \end{itemize}
     \end{column}
   \end{columns}
@@ -1000,18 +1007,69 @@ if (!occluded)
       \end{itemize}
     \end{column}
     \begin{column}{0.4\textwidth}
-      \vspace{0.4cm}
+      \vspace{0.2cm}
       \textbf{OptiX raytracer}
       \begin{itemize}
-        \item 1.2 billion of pairs were tested
-        \item in \SI{0.5}{\second} out of \SI{475}{\second} ($\approx \SI{0.1}{\percent}$)
-        \item Visibility bitset of \SI{151}{\mega\byte}
+        \item 2.199 billion of pairs were tested
+        \item in \SI{1.002}{\second} out of \SI{564.377}{\second} ($\approx \SI{0.17}{\percent}$)
+        \item Visibility bitset of \SI{274.9}{\mega\byte}
       \end{itemize}
     \end{column}
   \end{columns}
 
   \vfill
   {\scriptsize Hardware: NVIDIA RTX PRO 2000 Blackwell - 8 Gb \;|\; CPU Intel(R) Core(TM) Ultra 9 285H - 64 GB \;|\; 1 MPI process}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\textcolor{activecolor}{With vs without ray tracing}}
+  \vspace{-0.3cm}
+    \begin{figure}
+    \centering    
+    \hspace*{-1.8cm}
+  \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[scale=0.13]{figures/Temperature_sansRT.png}
+    \end{minipage}
+    \hspace{0.1mm}
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[scale=0.13]{figures/Temperature_avecRT.png}
+    \end{minipage}
+    \hspace{0.1mm}
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[scale=0.13]{figures/Diff_temperature.png}
+    \end{minipage}
+    \caption{Temperature field ($^\circ$C) without ray tracing (left), with ray tracing (center), and their difference {\scriptsize (with RT-without RT)} (right).}
+    \label{fig:comparison}
+  \end{figure}
+
+  \vspace{-0.3em}
+  \footnotesize
+  \centering
+  %\begin{tabular}{|p{1cm}|c|c|c|p{5cm}|}
+  %  \hline
+  %  Case & Compression factor & Memory saving $\%$ & Compression time (s) & Comments \\
+  %  \hline
+  %  Without RT &  & 97 & - & Faster, with better compression. \\
+  %  \hline
+  %
+  %  With RT & 13.2 & 92 & - & Slower, the kernel is no longer smooth because of the proposed zeros. The result is, however, more physically correct. \\
+  %  \hline
+ %
+  %\end{tabular}
+\begin{tabular}{|p{1cm}|c|c|c|p{5cm}|}
+  \hline
+  Case & Compression factor & Memory saving $\%$ & Compression time (s) & Comments \\
+  \hline
+  Without RT & 32.9 & 97.0 & 344.8 & Faster, with better compression. \\
+  \hline
+
+  With RT & 18.9 & 94.7 & 539.4 & Less compression, the kernel is less smooth because of the invisible interactions. The result is, however, more physically correct. \\
+  \hline
+
+\end{tabular}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}

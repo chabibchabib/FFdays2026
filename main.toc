@@ -3,4 +3,4 @@
 \beamer@sectionintoc {3}{Ray tracing}{11}{0}{3}
 \beamer@sectionintoc {4}{Implementation}{17}{0}{4}
 \beamer@sectionintoc {5}{Interfacing FreeFEM++ $\leftrightarrow $ CUDA/OptiX}{21}{0}{5}
-\beamer@sectionintoc {6}{Conclusion}{25}{0}{6}
+\beamer@sectionintoc {6}{Conclusion}{26}{0}{6}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.3.9)  7 DEC 2026 16:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.3.9)  9 DEC 2026 11:18
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1653,16 +1653,16 @@ Overfull \hbox (11.2932pt too wide) in paragraph at lines 434--434
 ] (./main.toc) [17
 
 ]
-Overfull \hbox (12.95052pt too wide) in paragraph at lines 730--730
+Overfull \hbox (12.95052pt too wide) in paragraph at lines 737--737
 []  
  []
 
 LaTeX Font Info:    Font shape `T1/phv/m/it' in size <10.95> not available
-(Font)              Font shape `T1/phv/m/sl' tried instead on input line 730.
+(Font)              Font shape `T1/phv/m/sl' tried instead on input line 737.
 LaTeX Font Info:    Font shape `T1/phv/bx/it' in size <10.95> not available
-(Font)              Font shape `T1/phv/b/it' tried instead on input line 730.
+(Font)              Font shape `T1/phv/b/it' tried instead on input line 737.
 LaTeX Font Info:    Font shape `T1/phv/b/it' in size <10.95> not available
-(Font)              Font shape `T1/phv/b/sl' tried instead on input line 730.
+(Font)              Font shape `T1/phv/b/sl' tried instead on input line 737.
 [18
 
 ]
@@ -1672,7 +1672,7 @@ LaTeX Font Info:    Font shape `T1/phv/b/it' in size <10.95> not available
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <8> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 5.
 )
-Overfull \vbox (5.51927pt too high) detected at line 794
+Overfull \vbox (5.51927pt too high) detected at line 801
  []
 
 [19
@@ -1692,15 +1692,15 @@ File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 861.
+(hyperref)                removing `math shift' on input line 868.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leftrightarrow' on input line 861.
+(hyperref)                removing `\leftrightarrow' on input line 868.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 861.
+(hyperref)                removing `math shift' on input line 868.
 
 (./main.toc) [21
 
@@ -1710,7 +1710,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 \openout4 = `main.vrb'.
 
  (./main.vrb)
-Overfull \vbox (16.49844pt too high) detected at line 960
+Overfull \vbox (16.49844pt too high) detected at line 967
  []
 
 [23
@@ -1719,43 +1719,92 @@ Overfull \vbox (16.49844pt too high) detected at line 960
 </home/ahmed-ch/Bureau/testcuda/testRaycores/3d/chamonix/chamonix-output/Temperature.png, id=226, 1606.0pt x 1204.5pt>
 File: /home/ahmed-ch/Bureau/testcuda/testRaycores/3d/chamonix/chamonix-output/Temperature.png Graphic file (type png)
 <use /home/ahmed-ch/Bureau/testcuda/testRaycores/3d/chamonix/chamonix-output/Temperature.png>
-Package pdftex.def Info: /home/ahmed-ch/Bureau/testcuda/testRaycores/3d/chamonix/chamonix-output/Temperature.png  used on input line 1015.
+Package pdftex.def Info: /home/ahmed-ch/Bureau/testcuda/testRaycores/3d/chamonix/chamonix-output/Temperature.png  used on input line 1022.
 (pdftex.def)             Requested size: 215.10356pt x 161.31393pt.
 LaTeX Font Info:    Freeze math alphabet allocation in version normal.
-(Font)              Allocated math groups: 14 (local: 2) on input line 1015.
-LaTeX Font Info:    Undo math alphabet allocation in version normal on input line 1015.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1015.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1015.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1015.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1015.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1015.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1015.
-LaTeX Font Info:    Undo math alphabet allocation in version normal on input line 1015.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1015.
-LaTeX Font Info:    Undo math alphabet allocation in version normal on input line 1015.
-LaTeX Font Info:    Undo math alphabet allocation in version normal on input line 1015.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1015.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1015.
-LaTeX Font Info:    Undo math alphabet allocation in version normal on input line 1015.
+(Font)              Allocated math groups: 14 (local: 2) on input line 1022.
+LaTeX Font Info:    Undo math alphabet allocation in version normal on input line 1022.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1022.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1022.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1022.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1022.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1022.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1022.
+LaTeX Font Info:    Undo math alphabet allocation in version normal on input line 1022.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1022.
+LaTeX Font Info:    Undo math alphabet allocation in version normal on input line 1022.
+LaTeX Font Info:    Undo math alphabet allocation in version normal on input line 1022.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1022.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1022.
+LaTeX Font Info:    Undo math alphabet allocation in version normal on input line 1022.
 
-Overfull \vbox (11.3876pt too high) detected at line 1015
+Overfull \vbox (8.95195pt too high) detected at line 1022
  []
 
 [24
 
- </home/ahmed-ch/Bureau/testcuda/testRaycores/3d/chamonix/chamonix-output/Temperature.png>] (./main.toc
+ </home/ahmed-ch/Bureau/testcuda/testRaycores/3d/chamonix/chamonix-output/Temperature.png>]
+<figures/Temperature_sansRT.png, id=233, 1606.0pt x 1204.5pt>
+File: figures/Temperature_sansRT.png Graphic file (type png)
+<use figures/Temperature_sansRT.png>
+Package pdftex.def Info: figures/Temperature_sansRT.png  used on input line 1073.
+(pdftex.def)             Requested size: 208.78732pt x 156.5905pt.
+
+Overfull \hbox (81.31607pt too wide) in paragraph at lines 1073--1073
+ [][] 
+ []
+
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1073.
+<figures/Temperature_avecRT.png, id=234, 1606.0pt x 1204.5pt>
+File: figures/Temperature_avecRT.png Graphic file (type png)
+<use figures/Temperature_avecRT.png>
+Package pdftex.def Info: figures/Temperature_avecRT.png  used on input line 1073.
+(pdftex.def)             Requested size: 208.78732pt x 156.5905pt.
+
+Overfull \hbox (81.31607pt too wide) in paragraph at lines 1073--1073
+ [][] 
+ []
+
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1073.
+<figures/Diff_temperature.png, id=235, 1606.0pt x 1204.5pt>
+File: figures/Diff_temperature.png Graphic file (type png)
+<use figures/Diff_temperature.png>
+Package pdftex.def Info: figures/Diff_temperature.png  used on input line 1073.
+(pdftex.def)             Requested size: 208.78732pt x 156.5905pt.
+
+Overfull \hbox (81.31607pt too wide) in paragraph at lines 1073--1073
+ [][] 
+ []
+
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1073.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1073.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1073.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1073.
+
+Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
+[]|\T1/phv/m/n/6 Without
+ []
+
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1073.
+
+Overfull \vbox (13.38043pt too high) detected at line 1073
+ []
+
+[25
+
+ <./figures/Temperature_sansRT.png> <./figures/Temperature_avecRT.png> <./figures/Diff_temperature.png>] (./main.toc
 LaTeX Font Info:    No math alphabet change to frozen version normal on input line 5.
-) [25
+) [26
 
 ]
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1047.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1047.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1047.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1047.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1047.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1047.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1047.
- [26
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1105.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1105.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1105.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1105.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1105.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1105.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input line 1105.
+ [27
 
 ]
 \tf@nav=\write8
@@ -1776,18 +1825,18 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: C8646E6F0711E9F02469D9385F3A34A9;872.
  ) 
 Here is how much of TeX's memory you used:
- 57694 strings out of 474222
- 1319972 string characters out of 5748734
+ 57732 strings out of 474222
+ 1321071 string characters out of 5748734
  2226330 words of memory out of 5000000
- 78817 multiletter control sequences out of 15000+600000
+ 78852 multiletter control sequences out of 15000+600000
  645658 words of font info for 140 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,20n,123p,789b,1650s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfit0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0700.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1200.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvbo8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb>
-Output written on main.pdf (26 pages, 8030686 bytes).
+Output written on main.pdf (27 pages, 9468273 bytes).
 PDF statistics:
- 386 PDF objects out of 1000 (max. 8388607)
- 281 compressed objects within 3 object streams
- 59 named destinations out of 1000 (max. 500000)
- 121 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 399 PDF objects out of 1000 (max. 8388607)
+ 287 compressed objects within 3 object streams
+ 62 named destinations out of 1000 (max. 500000)
+ 136 words of extra memory for PDF output out of 10000 (max. 10000000)
 
