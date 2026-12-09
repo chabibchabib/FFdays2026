@@ -1,8 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1796811485.87835 "/home/ahmed-ch/Documents/freeFemDays_2026_pres/main.tex" "main.pdf" "main" 1796811488.01712 0
+["pdflatex"] 1796812032.93494 "/home/ahmed-ch/Documents/freeFemDays_2026_pres/main.tex" "main.pdf" "main" 1796812034.72737 0
   "/etc/texmf/web2c/texmf.cnf" 1771948129.66733 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/ahmed-ch/Bureau/testcuda/testRaycores/3d/chamonix/chamonix-output/Temperature.png" 1796807144.65379 479621 d2c98d5be8496c8b068574953b622c42 ""
-  "/home/ahmed-ch/Documents/freeFemDays_2026_pres/main.tex" 1796811483.89425 52582 b511d98fbeeb9e6b657281b4e80a115b ""
+  "/home/ahmed-ch/Documents/freeFemDays_2026_pres/main.tex" 1796812030.97242 52618 a49e799688dde42d20651a60227b049a ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/helvetic/phvb8r.tfm" 1136768653 4484 b828043cbd581d289d955903c1339981 ""
@@ -428,12 +428,12 @@
   "figures/logos/inr_logo_noir.png" 1793611140.36955 8203 2165da1a6e21fd35716ae88ffe14defc ""
   "figures/logos/ljll.png" 1793611140.36975 82331 be76ff236da77cf2f423f071dc5c0dea ""
   "header.tex" 1796297283.11099 17421 7bfe9e1c062e5bd4d93adf87045bca7f ""
-  "main.aux" 1796811487.87546 5711 dd3f7e551ca3462f2797a5da428a31d7 "pdflatex"
-  "main.nav" 1796811487.87646 3482 7819cfa0258e658662840c598177a82d "pdflatex"
-  "main.out" 1796811487.87646 872 c8646e6f0711e9f02469d9385f3a34a9 "pdflatex"
-  "main.tex" 1796811483.89425 52582 b511d98fbeeb9e6b657281b4e80a115b ""
-  "main.toc" 1796811487.87646 356 e6460eb1c915bb52c56814ba3cd83bbf "pdflatex"
-  "main.vrb" 1796811487.17516 1962 d6cb37e6694468bdde5fca97e7e59516 "pdflatex"
+  "main.aux" 1796812034.62975 5184 3a9f01c5c94ae3552aca276e4646b7dc "pdflatex"
+  "main.nav" 1796812034.63035 3151 40a12d50da69efa15562155c728c7801 "pdflatex"
+  "main.out" 1796812034.62998 655 5066b6967dbf7d346a59b71b7e94c186 "pdflatex"
+  "main.tex" 1796812030.97242 52618 a49e799688dde42d20651a60227b049a ""
+  "main.toc" 1796812034.63035 268 b5965d873686a8b98e6f6f900194b322 "pdflatex"
+  "main.vrb" 1796812034.25062 1962 d6cb37e6694468bdde5fca97e7e59516 "pdflatex"
   (generated)
   "main.aux"
   "main.log"

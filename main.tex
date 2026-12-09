@@ -198,7 +198,7 @@
   \end{block}
   \medskip
   \begin{itemize}[label=$\square$]\setlength\itemsep{0.8em}
-    \item $\kappa_\nu(\bol{x})$: \textbf{absorption} coefficient (air, CO$_2$, clouds); $\rho$: air density; $\mathbf{u}$: wind (Navier--Stokes).
+    \item $\kappa_\nu(\bol{x})$: \textbf{absorption} coefficient (air, CO$_2$, clouds); $\rho$: air density; $\mathbf{u}$: wind (Navier--Stokes), $\kappa _T$ the thermal diffusion.
     %\item The coupling: the air \textbf{emits} $\kappa_\nu B_\nu(\temperature)$ and \textbf{absorbs} $\kappa_\nu \jintensity$; the difference heats or cools it.
     \item The coupling: the air \textbf{emits} $\kappa_\nu B_\nu(T)$ and
       \textbf{absorbs} $\kappa_\nu J_\nu$; the \textbf{wind} $\mathbf{u}$ then
@@ -865,7 +865,7 @@ if (!occluded)
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \usetikzlibrary{fit,backgrounds}
-\section{Interfacing FreeFEM++ $\leftrightarrow$ CUDA/OptiX}
+%\section{Interfacing FreeFEM++ $\leftrightarrow$ CUDA/OptiX}
 \begin{frame}{\textcolor{activecolor}{Data flow}}
 \begin{center}
 \resizebox{\textwidth}{!}{%
